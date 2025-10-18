@@ -1,0 +1,50 @@
+import java.util.Random;
+import java.util.Scanner;
+
+public class Monster {
+    private String image = "⬛";
+    private final int x, y;
+    Random r = new Random();
+
+    Monster(int sizeBoard){
+        this.y = 1 + r.nextInt(sizeBoard);
+        this.x = 1 + r.nextInt(sizeBoard);
+    }
+
+    public String getImage() {
+        return image;
+    }
+
+    public int getY() {
+        return y;
+    }
+
+    public int getX() {
+        return x;
+    }
+
+    public boolean conflictPerson(int perX, int perY){
+        return perY == this.y && perX == this.x;
+    }
+
+    public void setImage(String image) {
+        this.image = image;
+    }
+
+    public boolean taskMonster(int key) {
+        System.out.println("Решите задачу:");
+        Random r = new Random();
+        int x = r.nextInt(100);
+        int y = r.nextInt(100);
+        int trueAnswer = x + y;
+        System.out.println("Реши пример: " + x + " + " + y + " = ?");
+        Scanner sc = new Scanner(System.in);
+        int ans = sc.nextInt();
+        if (trueAnswer == ans) {
+            System.out.println("Верно! Ты победил ЯМУ!");
+            return true;
+        }
+        System.out.println("ТЫ ЕГО ПОТЕРЯЛ  ");
+        return false;
+    }
+}
